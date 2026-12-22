@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Sample art</title>
+<style>
+  @font-face {
+    font-family: 'Schibsted Grotesk Variable';
+    src: url('/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2');
+    font-weight: 400 900;
+  }
+</style>
+<script type="module">
+  import { createRenderer } from './shaders.js'
+  import { DRAWINGS } from './drawings.js'
+  const glCanvas = document.createElement('canvas')
+  const draw3d = createRenderer(glCanvas)
+  window.render = async ({ name, w, h, type = 'image/png', quality = 0.9, ...opts }) => {
+    let canvas = glCanvas
+    if (DRAWINGS[name]) {
+      await document.fonts.load('900 40px "Schibsted Grotesk Variable"')
+      canvas = Object.assign(document.createElement('canvas'), { width: w, height: h })
+      DRAWINGS[name](canvas.getContext('2d'), w, h)
+    } else draw3d(name, w, h, opts)
+    return canvas.toDataURL(type, quality)
+  }
+  window.ready = true
+</script>
