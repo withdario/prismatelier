@@ -76,7 +76,7 @@ export async function uploadToKie(env: Env, body: Blob, name: string): Promise<s
   const form = new FormData()
   form.append('file', body, name)
   form.append('uploadPath', 'prismatelier')
-  form.append('fileName', `${Date.now()}-${name.replace(/[^\w.-]+/g, '_')}`)
+  form.append('fileName', `${crypto.randomUUID()}-${name.replace(/[^\w.-]+/g, '_')}`)
   const data = await call<{ downloadUrl: string }>(env, `${uploadApi(env)}/api/file-stream-upload`, { method: 'POST', body: form })
   return data.downloadUrl
 }
